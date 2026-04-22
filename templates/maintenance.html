@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% block content %}
+{% if current_user.role == 'TENANT' %}
+<div class="card">
+    <h2>Submit Maintenance Request</h2>
+    <form method="post">
+        <input type="text" name="issue_title" placeholder="Issue title e.g. Heating fault" required>
+        <select name="apartment_id" required>
+            <option value="">Select apartment</option>
+            {% for apt in apartments %}
+            <option value="{{ apt.id }}">{{ apt.apartment_number }} - {{ apt.property.name }}</option>
+            {% endfor %}
+        </select>
+        <select name="priority">
+            {% for priority in priorities %}
+            <option value="{{ priority }}">{{ priority }}</option>
+            {% endfor %}
+        </select>
+        <textarea name="description" placeholder="Describe the issue in detail" required></textarea>
+        <button type="submit">Submit Request</button>
+    </form>
+</div>
+{% endif %}
+<div class="card">
+    <h2>{% if current_user.role == 'TENANT' %}My Maintenance Requests{% else %}Maintenance Requests{% endif %}</h2>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Tenant</th>
+            <th>Apartment</th>
+            <th>Issue</th>
+            <th>Description</th>
+            <th>Priority</th>
+            <th>Status</th>
+            <th>Progress</th>
+            <th>Schedule</th>
+            <th>Assigned</th>
+            <th>Cost</th>
+            <th>Action</th>
+        </tr>
+        {% for req in requests_data %}
+        <tr>
+            <td>{{ req.id }}</td>
+            <td>{{ req.tenant.name }}</td>
+            <td>{{ req.apartment.apartment_number }} - {{ req.apartment.property.name }}</td>
+            <td>{{ req.issue_title }}</td>
+            <td>{{ req.description }}</td>
+            <td><span class="badge badge-{{ req.priority|lower }}">{{ req.priority }}</span></td>
+            <td><span class="badge badge-status">{{ req.status }}</span></td>
+            <td>{{ req.progress_note or '-' }}</td>
+            <td>{{ req.scheduled_for or '-' }}</td>
+            <td>{{ req.assigned_staff.name if req.assigned_staff else '-' }}</td>
+            <td>£{{ '%.2f'|format(req.cost or 0) }}</td>
+            <td>
+                {% if current_user.role != 'TENANT' %}
+                <form method="post" class="compact-form">
+                    <input type="hidden" name="request_id" value="{{ req.id }}">
+                    <select name="status">
+                        {% for item in statuses %}
+                        <option value="{{ item }}" {% if req.status == item %}selected{% endif %}>{{ item }}</option>
+                        {% endfor %}
+                    </select>
+                    <input type="date" name="scheduled_for" value="{{ req.scheduled_for if req.scheduled_for else '' }}">
+                    <input type="number" step="0.5" min="0" name="labour_hours" value="{{ req.labour_hours or 0 }}" placeholder="Hours">
+                    <input type="number" step="0.01" min="0" name="cost" value="{{ req.cost or 0 }}" placeholder="Cost">
+                    <textarea name="progress_note" placeholder="Progress note">{{ req.progress_note or '' }}</textarea>
+                    <button type="submit">Update</button>
+                </form>
+                {% else %}
+                -
+                {% endif %}
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="12">No maintenance requests found.</td></tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

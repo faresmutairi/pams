@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+    <h2>Invoices</h2>
+    <table>
+        <tr><th>ID</th><th>Tenant</th><th>Amount</th><th>Due Date</th><th>Status</th><th>Action</th></tr>
+        {% for inv in invoices %}
+        <tr>
+            <td>{{ inv.id }}</td>
+            <td>{{ inv.lease.tenant.name }}</td>
+            <td>£{{ '%.2f'|format(inv.amount_due) }}</td>
+            <td>{{ inv.due_date }}</td>
+            <td>{{ inv.status }}</td>
+            <td>
+                <form method="post" style="display:flex;gap:8px;align-items:center;">
+                    <input type="hidden" name="invoice_id" value="{{ inv.id }}">
+                    <select name="status">
+                        <option {% if inv.status == 'PENDING' %}selected{% endif %}>PENDING</option>
+                        <option {% if inv.status == 'PAID' %}selected{% endif %}>PAID</option>
+                        <option {% if inv.status == 'LATE' %}selected{% endif %}>LATE</option>
+                    </select>
+                    <button type="submit">Save</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+<div class="card">
+    <h2>Payments</h2>
+    <table>
+        <tr><th>ID</th><th>Invoice</th><th>Amount</th><th>Method</th><th>Date</th></tr>
+        {% for pay in payments %}
+        <tr>
+            <td>{{ pay.id }}</td>
+            <td>{{ pay.invoice_id }}</td>
+            <td>£{{ '%.2f'|format(pay.amount) }}</td>
+            <td>{{ pay.payment_method }}</td>
+            <td>{{ pay.payment_date }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

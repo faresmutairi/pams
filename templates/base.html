@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PAMS</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="navbar">
+        <div><strong>PAMS</strong> - Property and Apartment Management System</div>
+        <div class="nav-links">
+            {% if current_user %}
+                <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                {% if current_user.role == 'ADMIN' %}<a href="{{ url_for('admin_staff') }}">Staff</a>{% endif %}
+                {% if current_user.role in ['FRONT_DESK', 'ADMIN'] %}<a href="{{ url_for('frontdesk_tenants') }}">Tenants</a>{% endif %}
+                {% if current_user.role in ['ADMIN', 'MANAGER', 'FRONT_DESK'] %}<a href="{{ url_for('apartments_page') }}">Apartments</a>{% endif %}
+                {% if current_user.role in ['MAINTENANCE_STAFF','MANAGER','ADMIN','TENANT'] %}<a href="{{ url_for('maintenance') }}">Maintenance</a>{% endif %}
+                {% if current_user.role in ['FINANCE_MANAGER','MANAGER','ADMIN'] %}<a href="{{ url_for('finance') }}">Finance</a>{% endif %}
+                {% if current_user.role in ['MANAGER','ADMIN'] %}<a href="{{ url_for('manager') }}">Manager</a>{% endif %}
+                {% if current_user.role == 'TENANT' %}<a href="{{ url_for('tenant_portal') }}">Tenant Portal</a>{% endif %}
+                <a href="{{ url_for('logout') }}">Logout</a>
+            {% endif %}
+        </div>
+    </div>
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash flash-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

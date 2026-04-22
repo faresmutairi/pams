@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+    <h2>Dashboard</h2>
+    <p>Welcome <strong>{{ current_user.name }}</strong>. Role: <strong>{{ current_user.role }}</strong></p>
+</div>
+<div class="grid">
+    <div class="metric"><h3>Users</h3><p>{{ counts.users }}</p></div>
+    <div class="metric"><h3>Tenants</h3><p>{{ counts.tenants }}</p></div>
+    <div class="metric"><h3>Properties</h3><p>{{ counts.properties }}</p></div>
+    <div class="metric"><h3>Apartments</h3><p>{{ counts.apartments }}</p></div>
+    <div class="metric"><h3>Leases</h3><p>{{ counts.leases }}</p></div>
+    <div class="metric"><h3>Maintenance</h3><p>{{ counts.maintenance }}</p></div>
+    <div class="metric"><h3>Invoices</h3><p>{{ counts.invoices }}</p></div>
+    <div class="metric"><h3>Payments</h3><p>{{ counts.payments }}</p></div>
+</div>
+<div class="card">
+    <h3>Recent Maintenance Requests</h3>
+    <table>
+        <tr><th>ID</th><th>Tenant</th><th>Description</th><th>Status</th><th>Priority</th></tr>
+        {% for req in recent_requests %}
+        <tr>
+            <td>{{ req.id }}</td>
+            <td>{{ req.tenant.name if req.tenant else '-' }}</td>
+            <td>{{ req.description }}</td>
+            <td>{{ req.status }}</td>
+            <td>{{ req.priority }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+<div class="card">
+    <h3>Late Invoices</h3>
+    <table>
+        <tr><th>Invoice</th><th>Tenant</th><th>Amount</th><th>Due Date</th><th>Status</th></tr>
+        {% for inv in late_invoices %}
+        <tr>
+            <td>{{ inv.id }}</td>
+            <td>{{ inv.lease.tenant.name }}</td>
+            <td>{{ inv.amount_due }}</td>
+            <td>{{ inv.due_date }}</td>
+            <td>{{ inv.status }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5">No late invoices.</td></tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

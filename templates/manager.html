@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+    <h2>Manager Dashboard</h2>
+    <div class="grid">
+        <div class="metric"><h3>Open Maintenance Requests</h3><p>{{ open_requests }}</p></div>
+        <div class="metric"><h3>Occupied Apartments</h3><p>{{ occupied }}</p></div>
+        <div class="metric"><h3>Available Apartments</h3><p>{{ available }}</p></div>
+        <div class="metric"><h3>Late Invoices</h3><p>{{ late }}</p></div>
+        <div class="metric"><h3>Maintenance Cost</h3><p>£{{ '%.2f'|format(total_cost) }}</p></div>
+    </div>
+</div>
+{% endblock %}

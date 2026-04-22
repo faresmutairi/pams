@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+    <h2>Tenant Portal</h2>
+    <p>View your lease, invoices, maintenance progress, and complaints.</p>
+</div>
+<div class="card">
+    <h3>My Leases</h3>
+    <table>
+        <tr><th>Apartment</th><th>Property</th><th>Start</th><th>End</th><th>Rent</th><th>Status</th></tr>
+        {% for lease in leases %}
+        <tr>
+            <td>{{ lease.apartment.apartment_number }}</td>
+            <td>{{ lease.apartment.property.name }}</td>
+            <td>{{ lease.start_date }}</td>
+            <td>{{ lease.end_date }}</td>
+            <td>£{{ '%.2f'|format(lease.monthly_rent) }}</td>
+            <td>{{ lease.status }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+<div class="card">
+    <h3>My Invoices</h3>
+    <table>
+        <tr><th>ID</th><th>Amount</th><th>Due Date</th><th>Status</th></tr>
+        {% for inv in invoices %}
+        <tr><td>{{ inv.id }}</td><td>£{{ '%.2f'|format(inv.amount_due) }}</td><td>{{ inv.due_date }}</td><td>{{ inv.status }}</td></tr>
+        {% endfor %}
+    </table>
+</div>
+<div class="card">
+    <h3>My Maintenance Progress</h3>
+    <table>
+        <tr><th>ID</th><th>Issue</th><th>Priority</th><th>Status</th><th>Progress</th><th>Schedule</th></tr>
+        {% for req in maintenance_requests %}
+        <tr>
+            <td>{{ req.id }}</td>
+            <td>{{ req.issue_title }}</td>
+            <td>{{ req.priority }}</td>
+            <td>{{ req.status }}</td>
+            <td>{{ req.progress_note or '-' }}</td>
+            <td>{{ req.scheduled_for or '-' }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6">No maintenance requests submitted.</td></tr>
+        {% endfor %}
+    </table>
+</div>
+<div class="grid">
+    <div class="card">
+        <h3>Submit Complaint</h3>
+        <form method="post" action="{{ url_for('tenant_complaints') }}">
+            <select name="apartment_id" required>
+                <option value="">Select apartment</option>
+                {% for lease in leases %}
+                <option value="{{ lease.apartment.id }}">{{ lease.apartment.apartment_number }} - {{ lease.apartment.property.name }}</option>
+                {% endfor %}
+            </select>
+            <textarea name="description" placeholder="Complaint details" required></textarea>
+            <button type="submit">Submit Complaint</button>
+        </form>
+    </div>
+    <div class="card">
+        <h3>My Complaints</h3>
+        <table>
+            <tr><th>ID</th><th>Description</th><th>Status</th><th>Date</th></tr>
+            {% for complaint in complaints %}
+            <tr><td>{{ complaint.id }}</td><td>{{ complaint.description }}</td><td>{{ complaint.status }}</td><td>{{ complaint.created_date.date() }}</td></tr>
+            {% else %}
+            <tr><td colspan="4">No complaints submitted.</td></tr>
+            {% endfor %}
+        </table>
+    </div>
+</div>
+{% endblock %}

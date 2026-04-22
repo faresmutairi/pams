@@ -1,0 +1,94 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f4f7fb;
+    color: #222;
+}
+.navbar {
+    background: #102a43;
+    color: #fff;
+    padding: 14px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 12px;
+}
+.navbar a { color: #fff; text-decoration: none; }
+.container { max-width: 1280px; margin: 24px auto; padding: 0 16px; }
+.card {
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    padding: 20px;
+    margin-bottom: 20px;
+}
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+}
+.metric {
+    background: #eaf2ff;
+    border-left: 5px solid #2b6cb0;
+    border-radius: 10px;
+    padding: 16px;
+}
+.metric h3 { margin: 0 0 10px 0; font-size: 15px; color: #2b6cb0; }
+.metric p { margin: 0; font-size: 28px; font-weight: bold; }
+form { display: grid; gap: 10px; }
+input, select, textarea, button {
+    padding: 10px;
+    border: 1px solid #cbd5e0;
+    border-radius: 8px;
+    font-size: 14px;
+}
+textarea { min-height: 90px; }
+button {
+    background: #2b6cb0;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+button:hover { background: #1e4e8c; }
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    display: block;
+    overflow-x: auto;
+}
+th, td {
+    padding: 10px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+    vertical-align: top;
+    white-space: nowrap;
+}
+td:nth-child(4), td:nth-child(5), td:nth-child(8), td:last-child { white-space: normal; }
+th { background: #edf2f7; }
+.flash { padding: 12px; border-radius: 8px; margin-bottom: 16px; }
+.flash-success { background: #def7ec; }
+.flash-danger { background: #fde8e8; }
+.flash-warning { background: #fff3cd; }
+.flash-info { background: #e7f1ff; }
+.small { color: #666; font-size: 13px; }
+.badge {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: bold;
+}
+.badge-low { background: #e6fffa; }
+.badge-medium { background: #fef3c7; }
+.badge-high { background: #fee2e2; }
+.badge-status { background: #dbeafe; }
+.compact-form {
+    min-width: 280px;
+}

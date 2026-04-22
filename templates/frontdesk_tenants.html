@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="grid">
+    <div class="card">
+        <h2>Create Tenant</h2>
+        <form method="post">
+            <input type="text" name="name" placeholder="Tenant name" required>
+            <input type="email" name="email" placeholder="Email" required>
+            <input type="text" name="phone" placeholder="Phone">
+            <input type="text" name="ni_number" placeholder="NI number" required>
+            <input type="text" name="occupation" placeholder="Occupation">
+            <textarea name="reference" placeholder="Reference"></textarea>
+            <select name="apartment_id" required>
+                <option value="">Assign apartment</option>
+                {% for apt in apartments %}
+                {% if apt.status == 'AVAILABLE' %}
+                <option value="{{ apt.id }}">{{ apt.apartment_number }} - {{ apt.property.name }} - £{{ apt.monthly_rent }}</option>
+                {% endif %}
+                {% endfor %}
+            </select>
+            <input type="password" name="password" placeholder="Temporary password" required>
+            <button type="submit">Create Tenant</button>
+        </form>
+    </div>
+    <div class="card">
+        <h2>Tenant List</h2>
+        <table>
+            <tr><th>Name</th><th>Email</th><th>Phone</th><th>Occupation</th><th>Created</th></tr>
+            {% for tenant in tenants %}
+            <tr><td>{{ tenant.name }}</td><td>{{ tenant.email }}</td><td>{{ tenant.phone }}</td><td>{{ tenant.occupation }}</td><td>{{ tenant.created_at.date() }}</td></tr>
+            {% endfor %}
+        </table>
+    </div>
+</div>
+{% endblock %}
